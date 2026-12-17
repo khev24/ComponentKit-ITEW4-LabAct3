@@ -7,6 +7,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.jalbuena.componentkit_itew4_labact3.ui.theme.ComponentKitITEW4LabAct3Theme
 
 class MainActivity : ComponentActivity() {
@@ -14,13 +18,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            ComponentKitITEW4LabAct3Theme {
+            var useDynamic by rememberSaveable { mutableStateOf(true) }
+            ComponentKitITEW4LabAct3Theme(dynamicColor = useDynamic) {
                 Surface {
-                    Text(
-                        "Component Kit",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    Text("Component Kit", style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.primary)
                 }
             }
         }
